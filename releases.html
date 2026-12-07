@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NUNYA R&D Lab - be told when the first open-weight model release lands. No date yet: training waits on GPU hardware.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="NUNYA first model release - get told">
+  <meta property="og:description" content="Leave an email and we will tell you the day the first open-weight model is released. No date yet.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nunyalab.ai/releases.html">
+
+  <title>First Model Release - NUNYA R&amp;D Lab</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/nunya-logo-nav.png">
+  <link rel="stylesheet" href="css/nunya.min.css?v=8">
+  <link rel="stylesheet" href="fonts/google-fonts.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="fonts/google-fonts.css"></noscript>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="images/nunya-logo-nav.png" alt="NUNYA" class="logo-mark" width="36" height="36">
+        <span class="logo-text"><span class="logo-bold">NUNYA</span> R&amp;D Lab</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Research : Coming Soon</a></li>
+      </ul>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42m12.72-12.72 1.42-1.42"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" style="min-height: auto; padding-bottom: 2rem;">
+    <div class="container hero-container">
+      <div class="hero-content" data-animate>
+        <h1 style="font-size: clamp(1.6rem, 4vw, 2.25rem); text-align: left;">Be told when the first model is released</h1>
+        <p class="hero-lead">
+          We have not released a model yet. Training waits on GPU hardware.
+          Leave an email and we will write to you on the day it lands, with the model card and the evaluation.
+        </p>
+        <p style="color: var(--text-secondary); max-width: 62ch;">
+          No date yet. We will not invent one to look busy.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- The form -->
+  <section class="cta" id="signup">
+    <div class="container">
+      <h2 style="font-size: 1.5rem;">Join the release list</h2>
+      <p style="max-width: 62ch; margin: 0 auto 1.5rem;">
+        One email when the first model is out. Nothing else.
+      </p>
+
+      <!-- Google Form embed: replace FORM_ID with the id from the form's embed code -->
+      <div id="gf-embed" data-form-id="FORM_ID"
+           style="max-width: 640px; margin: 0 auto;">
+        <iframe id="gf-frame" title="NUNYA release list signup"
+                src="" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0"
+                style="border:0; background: transparent;">Loading...</iframe>
+      </div>
+
+      <noscript>
+        <p style="margin-top: 1rem;">
+          The form needs JavaScript. Email
+          <a href="mailto:j.carsem@gmail.com?subject=NUNYA%20release%20list">j.carsem@gmail.com</a>
+          with the subject "release list" and we will add you.
+        </p>
+      </noscript>
+
+      <p style="max-width: 62ch; margin: 1.5rem auto 0; color: var(--text-secondary); font-size: 0.9rem;">
+        <strong>What happens to your email.</strong> We keep it to tell you about NUNYA model releases.
+        We do not sell it, share it with advertisers, or add you to anything else. Ask us to delete it at
+        any time by writing to <a href="mailto:j.carsem@gmail.com">j.carsem@gmail.com</a>, and it is gone.
+        This notice is our statement of purpose under the Data Protection Act, 2012 (Act 843).
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>NUNYA Research &amp; Development Lab. Not yet incorporated. Content reflects planning and intent. Proudly built with Echo (agent), and maintained by Machinist (code-agent)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Wire the Google Form, but never ship a frame that points at nothing.
+    (function () {
+      var box = document.getElementById('gf-embed');
+      var frame = document.getElementById('gf-frame');
+      if (!box || !frame) return;
+      var id = (box.getAttribute('data-form-id') || '').trim();
+      if (!id || id === 'FORM_ID') {
+        frame.style.display = 'none';
+        var note = document.createElement('p');
+        note.style.color = 'var(--text-secondary)';
+        note.textContent = 'The signup form is not connected yet.';
+        box.appendChild(note);
+        return;
+      }
+      frame.src = 'https://docs.google.com/forms/d/e/' + id + '/viewform?embedded=true';
+    })();
+  </script>
+
+  <script src="js/nunya.min.js?v=2" defer></script>
+</body>
+</html>
