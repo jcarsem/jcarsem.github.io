@@ -2121,7 +2121,7 @@ section + section::before {
    ═══════════════════════════════════════════ */
 
 /* Smooth entrance: elements rise into view */
-[data-animate] {
+html.js [data-animate] {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2129,7 +2129,7 @@ section + section::before {
   will-change: transform, opacity;
 }
 
-[data-animate].visible {
+html.js [data-animate].visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -2142,6 +2142,11 @@ section + section::before {
 [data-animate="stagger"] > *:nth-child(5) { transition-delay: 0.32s; }
 [data-animate="stagger"] > *:nth-child(6) { transition-delay: 0.40s; }
 
+html:not(.js) [data-animate] {
+  opacity: 1;
+  transform: none;
+}
+
 /* Accent line draws itself */
 .accent-line {
   width: 60px;
@@ -2149,8 +2154,12 @@ section + section::before {
   background: var(--gold);
   border-radius: 2px;
   transform-origin: left;
-  transform: scaleX(0);
+  transform: scaleX(1);
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js .accent-line {
+  transform: scaleX(0);
 }
 
 [data-animate].visible .accent-line,

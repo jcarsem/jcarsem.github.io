@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="NUNYA R&D Lab - Open-weight AI models trained and evaluated for African contexts. Research lab based in Accra, Ghana.">
@@ -21,7 +22,7 @@
   <link rel="icon" type="image/png" href="images/nunya-logo-nav.png">
   <link rel="preconnect" href="/">
   <link rel="dns-prefetch" href="/">
-  <link rel="stylesheet" href="css/nunya.min.css?v=8">
+  <link rel="stylesheet" href="css/nunya.min.css?v=9">
   <link rel="stylesheet" href="fonts/google-fonts.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="fonts/google-fonts.css"></noscript>
   <link rel="preload" href="images/NUNYA-education.jpg" as="image" fetchpriority="high">
@@ -35,6 +36,144 @@
       });
     }
   </script>
+
+  <style>
+    /* Page-scoped: hide all homepage content below the hero (see task). */
+    .adinkra-divider,
+    .adinkra-symbols-row,
+    section.hardware-upgrade,
+    #audit,
+    section.cta:not(.hardware-upgrade):not(#audit),
+    footer.footer {
+      display: none;
+    }
+
+    /* Single-screen homepage: lock the document to the viewport. */
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    /* Hero occupies exactly the space under the fixed 65px header. */
+    body.homepage .hero {
+      min-height: 0;
+      height: calc(100vh - 65px);
+      height: calc(100dvh - 65px);
+      margin-top: 65px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    body.homepage .hero-container {
+      min-height: 0;
+      gap: 2.5rem;
+      padding: 0.5rem 2rem 1rem;
+    }
+
+    body.homepage .hero-content {
+      padding: 0;
+    }
+
+    /* Fluid type so the hero scales to fit, never clips. */
+    body.homepage .hero h1 {
+      font-size: clamp(1.375rem, 4vw, 2.25rem) !important;
+      line-height: 1.15;
+      margin-bottom: clamp(0.5rem, 2vh, 1rem);
+    }
+
+    body.homepage .hero-lead {
+      font-size: clamp(0.8125rem, 1.7vw, 1rem);
+      line-height: 1.5;
+      margin-bottom: clamp(0.6rem, 2vh, 1.5rem);
+    }
+
+    body.homepage .hero-actions {
+      gap: 0.75rem;
+    }
+
+    /* Slider sized by viewport height, image covers without distortion. */
+    body.homepage .hero-slider {
+      max-width: 100%;
+    }
+
+    body.homepage .slider-container {
+      height: 55vh;
+      max-height: 55vh;
+    }
+
+    body.homepage .hero-stats {
+      margin-top: 0 !important;
+      padding-top: 0.75rem;
+      gap: 1.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      justify-items: center;
+    }
+
+    body.homepage .stat-value {
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Narrow: stack image above text, smaller image. */
+    @media (max-width: 768px) {
+      body.homepage .hero-container {
+        gap: 0.9rem;
+        padding: 0.5rem 1.25rem 0.5rem;
+      }
+      body.homepage .hero-lead {
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        margin-bottom: 0.5rem;
+      }
+      body.homepage .slider-container {
+        height: 38vh;
+        max-height: 38vh;
+      }
+      body.homepage .hero-stats {
+        gap: 0.75rem;
+        padding-top: 0.5rem;
+      }
+      body.homepage .stat-value {
+        font-size: 1.25rem;
+      }
+      body.homepage .stat-label {
+        font-size: 0.7rem;
+      }
+    }
+
+    /* Very short viewports: shrink image further, tighten spacing. */
+    @media (max-height: 600px) {
+      body.homepage .slider-container {
+        height: 24vh;
+        max-height: 24vh;
+      }
+      body.homepage .hero h1 {
+        font-size: clamp(1.375rem, 3.5vw, 1.75rem) !important;
+        margin-bottom: 0.4rem;
+      }
+      body.homepage .hero-lead {
+        font-size: 0.8125rem;
+        line-height: 1.35;
+        margin-bottom: 0.6rem;
+      }
+      body.homepage .hero-container {
+        gap: 0.9rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.75rem;
+      }
+      body.homepage .hero-stats {
+        padding-top: 0.5rem;
+        gap: 0.75rem;
+      }
+      body.homepage .stat-value {
+        font-size: 1.25rem;
+      }
+      body.homepage .stat-label {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
 </head>
 <body class="homepage">
 
