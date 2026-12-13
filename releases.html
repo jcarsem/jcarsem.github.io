@@ -267,9 +267,43 @@
     .btn-primary:hover {
       background: color-mix(in srgb, var(--accent) 85%, #000);
     }
+    /* Confirmation replaces the form once Google has answered, so the
+       visitor gets an unambiguous end state rather than a line under a
+       still-filled form. */
     .release-success {
-      margin: 0.9rem 0 0;
+      margin: 0;
+      padding: 1.5rem 1.25rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      text-align: left;
+    }
+    [data-theme="light"] .release-success {
+      background: rgba(255, 255, 255, 0.55);
+      border-color: rgba(23, 18, 4, 0.15);
+    }
+    .release-success .tick {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #22C55E;
+      color: #0B2E13;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+    .release-success strong {
+      display: block;
+      font-size: 1.0625rem;
+      margin-bottom: 0.35rem;
+    }
+    .release-success p {
+      margin: 0;
       font-size: 0.9rem;
+      line-height: 1.45;
     }
 
     [data-theme="dark"] .eyebrow {
@@ -442,10 +476,13 @@
               </label>
             </fieldset>
             <button type="submit" class="btn-primary">Join the list</button>
-            <p class="release-success" id="release-success" hidden>
-              You are on the list. One email when the first model is out.
-            </p>
           </form>
+
+          <div class="release-success" id="release-success" role="status" aria-live="polite" tabindex="-1" hidden>
+            <div class="tick" aria-hidden="true">&#10003;</div>
+            <strong>You are on the list.</strong>
+            <p>You will receive one email on release day, with the model card and evaluation.</p>
+          </div>
 
           <iframe name="release-frame" id="release-frame" title="Form submission result"
                   style="display:none" aria-hidden="true" tabindex="-1"></iframe>
@@ -470,9 +507,25 @@
     (function () {
       var form = document.getElementById('release-form');
       var success = document.getElementById('release-success');
-      if (!form || !success) return;
+      var frame = document.getElementById('release-frame');
+      var button = form && form.querySelector('button[type="submit"]');
+      if (!form || !success || !frame || !button) return;
+
+      var submitted = false;
+
       form.addEventListener('submit', function () {
+        submitted = true;
+        button.disabled = true;
+        button.textContent = 'Submitting...';
+      });
+
+      // Google answers inside the hidden frame. Only then replace the form,
+      // so the confirmation reflects an answer rather than a click.
+      frame.addEventListener('load', function () {
+        if (!submitted) return;
+        form.hidden = true;
         success.hidden = false;
+        success.focus();
       });
     })();
   </script>
