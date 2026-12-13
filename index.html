@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" href="images/nunya-logo-nav.png">
   <link rel="preconnect" href="/">
   <link rel="dns-prefetch" href="/">
-  <link rel="stylesheet" href="css/nunya.min.css?v=9">
+  <link rel="stylesheet" href="css/nunya.min.css?v=10">
   <link rel="stylesheet" href="fonts/google-fonts.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="fonts/google-fonts.css"></noscript>
   <link rel="preload" href="images/NUNYA-education.jpg" as="image" fetchpriority="high">
@@ -40,13 +40,12 @@
   <style>
     /* Page-scoped: hide all homepage content below the hero (see task). */
     .adinkra-divider,
-    .adinkra-symbols-row,
     section.hardware-upgrade,
     #audit,
-    section.cta:not(.hardware-upgrade):not(#audit),
-    footer.footer {
+    section.cta:not(.hardware-upgrade):not(#audit) {
       display: none;
     }
+
 
     /* Single-screen homepage: lock the document to the viewport. */
     html, body {
@@ -55,37 +54,56 @@
       overflow-y: hidden;
     }
 
-    /* Hero occupies exactly the space under the fixed 65px header. */
+    /* The body is a flex column so the hero absorbs exactly the space between
+       the fixed 65px header and the footer. This accounts for the footer's
+       actual height (48px on one line, taller when the credit line wraps on
+       narrow screens) instead of a fixed 48px. */
+    body.homepage {
+      display: flex;
+      flex-direction: column;
+    }
+
     body.homepage .hero {
+      flex: 1 1 auto;
       min-height: 0;
-      height: calc(100vh - 65px);
-      height: calc(100dvh - 65px);
       margin-top: 65px;
       padding: 0;
       overflow: hidden;
     }
 
+    /* The shared stylesheet paints a radial vignette on .hero::after. On the
+       homepage that darkens the hero's lower-right edge and stops dead at the
+       band, which reads as a thin line fading leftwards. The gold is flat
+       here, so the overlay is removed and hero and band meet seamlessly. */
+    body.homepage .hero::after {
+      display: none;
+    }
+
     body.homepage .hero-container {
       min-height: 0;
-      gap: 2.5rem;
-      padding: 0.5rem 2rem 1rem;
+      gap: 0 2.5rem; /* column-gap for content|slider; row-gap 0 so stats margin controls button -> rule */
+      /* Equal block padding: the top gap (header to content) and the bottom
+         gap (content to adinkra band) measure the same at every height. */
+      padding: 1rem 2rem;
     }
 
     body.homepage .hero-content {
       padding: 0;
     }
 
-    /* Fluid type so the hero scales to fit, never clips. */
+    /* Fluid type so the hero scales to fit, never clips.
+       Fixed spacing scale: h1 -> lead 16px, lead -> button 24px,
+       button -> rule 40px, rule -> labels 24px. */
     body.homepage .hero h1 {
       font-size: clamp(1.375rem, 4vw, 2.25rem) !important;
       line-height: 1.15;
-      margin-bottom: clamp(0.5rem, 2vh, 1rem);
+      margin-bottom: 16px;
     }
 
     body.homepage .hero-lead {
       font-size: clamp(0.8125rem, 1.7vw, 1rem);
       line-height: 1.5;
-      margin-bottom: clamp(0.6rem, 2vh, 1.5rem);
+      margin-bottom: 24px;
     }
 
     body.homepage .hero-actions {
@@ -103,74 +121,175 @@
     }
 
     body.homepage .hero-stats {
-      margin-top: 0 !important;
-      padding-top: 0.75rem;
-      gap: 1.5rem;
-      grid-template-columns: repeat(3, 1fr);
-      justify-items: center;
+      margin-top: 40px !important; /* button -> labels */
+      padding-top: 24px;
+      border-top: none;            /* decorative rule removed (owner, 2026-12-13) */
+      padding-left: 0;             /* remove the pre-existing 24px inset so the
+                                      grid's left edge matches the h1 and the rule */
+      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      justify-items: stretch;
     }
 
+    /* Equal columns: each stat fills its grid cell and centres its content. */
+    body.homepage .stat {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Placeholder values restored (owner, 2026-12-13). Compact size so the
+       dash sits above each label without crowding the hero. */
     body.homepage .stat-value {
-      font-size: clamp(1.25rem, 3vw, 2rem);
-      margin-bottom: 0.25rem;
+      display: block;
+      font-size: clamp(0.9375rem, 1.8vw, 1.25rem);
+      line-height: 1;
+      margin-bottom: 8px;
+      color: var(--black);
+    }
+
+    /* Labels never wrap; fixed fluid size (floor reduced to 9px so the
+       longest label stays on one line at 320px). */
+    body.homepage .stat-label {
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      font-size: clamp(0.5625rem, 1.5vw, 0.8125rem);
+    }
+
+    /* Short labels are a second span per stat, hidden by default and shown
+       only on very narrow screens where the full labels would collide. */
+    body.homepage .stat-label-short {
+      display: none;
+    }
+
+    /* Logo never wraps; one line at every width with the mark intact.
+       The tight line-height keeps a single line under 30px (the bold
+       "NUNYA" runs at 1.1em, which at the default 1.6 line-height pushed
+       one line to ~31.7px). */
+    body.homepage .logo-text {
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    /* Adinkra band: restored as a slim strip between the hero and the footer.
+       It carries the twenty symbols across the full width without adding a
+       scrollbar (it is a fixed-height flex item, the hero absorbs the rest). */
+    body.homepage .adinkra-symbols-row {
+      flex: 0 0 auto;
+      display: flex;
+      margin-top: 0;
+      height: 40px;
+      padding: 4px 8px;
+      gap: 4px;
+      align-items: center;
+      background: var(--accent);
+    }
+    /* Allow each cell to shrink below the image's intrinsic width so all
+       nineteen symbols stay inside the row at 320px instead of clipping. */
+    body.homepage .adinkra-symbol-wrap {
+      min-width: 0;
+    }
+    body.homepage .adinkra-symbols-row .adinkra-symbol {
+      height: 26px;
+      min-width: 0;
+      max-width: none;
+      flex: 1 1 0;
+      opacity: 0.55;
+      object-fit: contain;
     }
 
     /* Narrow: stack image above text, smaller image. */
     @media (max-width: 768px) {
       body.homepage .hero-container {
-        gap: 0.9rem;
+        gap: 0;
         padding: 0.5rem 1.25rem 0.5rem;
+      }
+      body.homepage .hero-slider {
+        margin-bottom: 0.9rem;
       }
       body.homepage .hero-lead {
         font-size: 0.8125rem;
         line-height: 1.4;
-        margin-bottom: 0.5rem;
       }
       body.homepage .slider-container {
         height: 38vh;
         max-height: 38vh;
       }
-      body.homepage .hero-stats {
-        gap: 0.75rem;
-        padding-top: 0.5rem;
-      }
-      body.homepage .stat-value {
-        font-size: 1.25rem;
-      }
-      body.homepage .stat-label {
-        font-size: 0.7rem;
-      }
     }
 
-    /* Very short viewports: shrink image further, tighten spacing. */
-    @media (max-height: 600px) {
+    /* Short viewports: tighten the hero so the stats row stays visible. Covers
+       320×568 and 360×640 (a single-column phone whose 38vh slider otherwise
+       pushes the stats past the hero). 700px leaves 390×844 untouched. */
+    @media (max-height: 700px) {
       body.homepage .slider-container {
-        height: 24vh;
-        max-height: 24vh;
+        height: 20vh;
+        max-height: 20vh;
       }
       body.homepage .hero h1 {
         font-size: clamp(1.375rem, 3.5vw, 1.75rem) !important;
-        margin-bottom: 0.4rem;
+        margin-bottom: 12px;
       }
       body.homepage .hero-lead {
         font-size: 0.8125rem;
         line-height: 1.35;
-        margin-bottom: 0.6rem;
+        margin-bottom: 16px;
+      }
+      body.homepage .hero-stats {
+        margin-top: 24px !important; /* button -> rule */
       }
       body.homepage .hero-container {
-        gap: 0.9rem;
         padding-top: 0.5rem;
         padding-bottom: 0.75rem;
       }
-      body.homepage .hero-stats {
-        padding-top: 0.5rem;
-        gap: 0.75rem;
+    }
+
+    /* Narrow screens (≤360px): swap the long labels for short ones, and
+       shrink the logo type so "NUNYA R&D Lab" stays on one line beside the
+       mark, the hamburger and the theme toggle. */
+    @media (max-width: 360px) {
+      body.homepage .stat-label-full {
+        display: none;
       }
-      body.homepage .stat-value {
-        font-size: 1.25rem;
+      body.homepage .stat-label-short {
+        display: inline;
+      }
+      body.homepage .logo {
+        font-size: 0.875rem; /* 14px */
+      }
+    }
+
+    /* Very small screens (320×568 class): the earlier rules still let the
+       stats row fall past the clipped hero edge. Tighten every vertical
+       measure so the rule and the three labels stay on screen. */
+    @media (max-width: 380px) and (max-height: 620px) {
+      body.homepage .hero-container {
+        padding: 0.25rem 1rem 0.5rem;
+      }
+      body.homepage .slider-container {
+        height: 16vh;
+        max-height: 16vh;
+      }
+      body.homepage .hero-slider {
+        margin-bottom: 0.5rem;
+      }
+      body.homepage .hero h1 {
+        font-size: 1.2rem !important;
+        margin-bottom: 8px;
+      }
+      body.homepage .hero-lead {
+        font-size: 0.75rem;
+        line-height: 1.32;
+        margin-bottom: 12px;
+      }
+      body.homepage .hero-actions .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+      }
+      body.homepage .hero-stats {
+        margin-top: 12px !important;
+        padding-top: 10px;
       }
       body.homepage .stat-label {
-        font-size: 0.7rem;
+        font-size: 9px;
       }
     }
   </style>
@@ -236,16 +355,19 @@
 
       <div class="hero-stats" data-animate="stagger" style="margin-top: 2rem;">
         <div class="stat">
-          <span class="stat-value">—</span>
-          <span class="stat-label"><strong>Model Releases</strong></span>
+          <span class="stat-value">0</span>
+          <span class="stat-label stat-label-full"><strong>Model Releases</strong></span>
+          <span class="stat-label stat-label-short"><strong>Models</strong></span>
         </div>
         <div class="stat">
-          <span class="stat-value">—</span>
-          <span class="stat-label"><strong>Audit Reports</strong></span>
+          <span class="stat-value">0</span>
+          <span class="stat-label stat-label-full"><strong>Audit Reports</strong></span>
+          <span class="stat-label stat-label-short"><strong>Audits</strong></span>
         </div>
         <div class="stat">
-          <span class="stat-value">—</span>
-          <span class="stat-label"><strong>Open Evaluation</strong></span>
+          <span class="stat-value">0</span>
+          <span class="stat-label stat-label-full"><strong>Open Evaluation</strong></span>
+          <span class="stat-label stat-label-short"><strong>Evaluation</strong></span>
         </div>
       </div>
     </div>
@@ -260,7 +382,6 @@
     <div class="adinkra-symbol-wrap" data-name="Learn From The Past" data-meaning=""><img src="images/adinkra-tiles/transparent/08d77f68d8d04a81ed6b02bf7a736323.png" alt="Adinkra symbol" class="adinkra-symbol"></div>
     <div class="adinkra-symbol-wrap" data-name="The Human Spirit" data-meaning=""><img src="images/adinkra-tiles/transparent/0eb0fa2dc3a0d51fc92db8a982e06a26.png" alt="Adinkra symbol" class="adinkra-symbol"></div>
     <div class="adinkra-symbol-wrap" data-name="Understanding" data-meaning=""><img src="images/adinkra-tiles/transparent/173337959b6749f3d2913f6bb842e774.png" alt="Adinkra symbol" class="adinkra-symbol"></div>
-    <div class="adinkra-symbol-wrap" data-name="Learn From The Past" data-meaning=""><img src="images/adinkra-tiles/transparent/228196bd9a3e7af18cd067ae004ca2ff.png" alt="Adinkra symbol" class="adinkra-symbol"></div>
     <div class="adinkra-symbol-wrap" data-name="Greatness & Superiority" data-meaning=""><img src="images/adinkra-tiles/transparent/2f28efc49c7893efccc349afd40527c5.png" alt="Adinkra symbol" class="adinkra-symbol"></div>
     <div class="adinkra-symbol-wrap" data-name="Good Fortune & Sanctity" data-meaning=""><img src="images/adinkra-tiles/transparent/384c15c8d5554be21538bcaccf90c4a6.png" alt="Adinkra symbol" class="adinkra-symbol"></div>
     <div class="adinkra-symbol-wrap" data-name="Crossing Paths" data-meaning=""><img src="images/adinkra-tiles/transparent/3b9c396b166988f1cc3e40f679270e7b.png" alt="Adinkra symbol" class="adinkra-symbol"></div>
@@ -387,6 +508,6 @@
     })();
   </script>
 
-  <script src="js/nunya.min.js?v=2" defer></script>
+  <script src="js/nunya.min.js?v=3" defer></script>
 </body>
 </html>

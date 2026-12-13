@@ -1,5 +1,5 @@
 // NUNYA Labs Service Worker — Cache static assets
-const CACHE_NAME = 'nunya-labs-v1';
+const CACHE_NAME = 'nunya-labs-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -10,7 +10,19 @@ const STATIC_ASSETS = [
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(STATIC_ASSETS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
