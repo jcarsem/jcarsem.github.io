@@ -2,6 +2,18 @@
 <html lang="en" data-theme="light">
 <head>
   <script>document.documentElement.classList.add('js');</script>
+  <script>
+    // Set the theme before styles paint, so there is no flash. Follows the
+    // clock (dark 18:00-06:00), unless the visitor chose a theme this visit.
+    (function () {
+      var hour = new Date().getHours();
+      var theme = (hour >= 18 || hour < 6) ? 'dark' : 'light';
+      try {
+        theme = sessionStorage.getItem('nunya-theme') || theme;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="What NUNYA has built, the hardware that blocks training, and what happens next.">
@@ -13,7 +25,7 @@
   <title>Progress - NUNYA R&amp;D Lab</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="images/nunya-logo-nav.png">
-  <link rel="stylesheet" href="css/nunya.min.css?v=12">
+  <link rel="stylesheet" href="css/nunya.min.css?v=14">
   <link rel="stylesheet" href="fonts/google-fonts.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="fonts/google-fonts.css"></noscript>
 
@@ -378,22 +390,24 @@
   <main>
     <div class="wrap">
 
-      <p class="eyebrow">Progress</p>
-      <h1>Where the work stands</h1>
-      <p class="lede">
-        NUNYA is building an open-weight language model for African languages and contexts.
-        Training waits on hardware.
-      </p>
-      <p class="updated">Last updated 13 December 2026</p>
+      <div data-animate>
+        <p class="eyebrow">Progress</p>
+        <h1>Where the work stands</h1>
+        <p class="lede">
+          NUNYA is building an open-weight language model for African languages and contexts.
+          Training waits on hardware.
+        </p>
+        <p class="updated">Last updated 13 December 2026</p>
+      </div>
 
-      <ul class="status-strip">
+      <ul class="status-strip" data-animate>
         <li><span>Stage</span><strong>Pre-training</strong></li>
         <li><span>Models released</span><strong>0</strong></li>
         <li><span>Audit reports</span><strong>0</strong></li>
         <li><span>Open evaluations</span><strong>0</strong></li>
       </ul>
 
-      <section class="section">
+      <section class="section" data-animate>
         <h2>Current hardware</h2>
         <p>
           Current work runs on a workstation with an NVIDIA GTX 1070 Max-Q and 8 GB of video
@@ -407,7 +421,7 @@
         </dl>
       </section>
 
-      <section class="section">
+      <section class="section" data-animate>
         <h2>Next</h2>
         <p>Four stages remain. Each will be dated here when it starts and ends.</p>
 
@@ -436,7 +450,7 @@
 
       </section>
 
-      <section class="signup" id="signup">
+      <section class="signup" id="signup" data-animate>
         <div>
           <h2>Release notice</h2>
           <p>Receive an email on release day, containing the model card and evaluation.</p>
@@ -530,6 +544,6 @@
     })();
   </script>
 
-  <script src="js/nunya.min.js?v=4" defer></script>
+  <script src="js/nunya.min.js?v=6" defer></script>
 </body>
 </html>

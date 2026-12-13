@@ -168,7 +168,7 @@ a:hover {
   padding: 0.5rem 0.875rem;
   border-radius: var(--radius-sm);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .nav-links a:hover {
@@ -1045,7 +1045,7 @@ a:hover {
   border-radius: var(--radius-md);
   color: var(--text-secondary);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1416,7 +1416,7 @@ a:hover {
   border-radius: var(--radius-md);
   color: var(--text-secondary);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -2584,8 +2584,6 @@ html[data-theme="dark"] .hero-content.hero-centered h1,
   opacity: 0;
   transition: opacity 0.5s ease-in-out;
   border-radius: var(--radius-lg);
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
 }
 
 .slider-image.active {
@@ -2722,55 +2720,6 @@ html[data-theme="dark"] .hero-content.hero-centered h1,
 
 [data-theme="dark"] .adinkra-popup::after {
   border-top-color: var(--bg-card);
-}
-
-/* ─── Hero Theme Toggle (aligned with slider) ──────────────── */
-.hero-slider-wrapper {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 1rem;
-}
-
-.hero-theme-toggle {
-  position: relative;
-  top: 0;
-  right: 0;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: var(--radius-md);
-  padding: 0.5rem;
-  cursor: pointer;
-  color: var(--text-secondary);
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  z-index: 20;
-}
-
-.hero-theme-toggle:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
-}
-
-.hero-theme-toggle svg {
-  width: 18px;
-  height: 18px;
-}
-
-[data-theme="dark"] .hero-theme-toggle {
-  background: rgba(0, 0, 0, 0.15);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-[data-theme="dark"] .hero-theme-toggle:hover {
-  background: rgba(0, 0, 0, 0.25);
 }
 
 /* ─── Honest Status Badges ──────────────── */
