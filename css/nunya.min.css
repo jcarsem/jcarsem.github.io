@@ -100,6 +100,22 @@ a:hover {
   border-bottom: 1px solid var(--border);
 }
 
+/* Ogbe-Oyeku maker's mark, far right of the header. Decorative only. */
+.corner-mark {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  opacity: 0.45;
+  pointer-events: none;
+  line-height: 0;
+}
+
+@media (max-width: 1279px) {
+  .corner-mark { display: none; }
+}
+
 .nav-container {
   display: flex;
   align-items: center;

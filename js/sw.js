@@ -1,5 +1,5 @@
 // NUNYA Labs Service Worker — Cache static assets
-const CACHE_NAME = 'nunya-labs-v6';
+const CACHE_NAME = 'nunya-labs-v7';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
