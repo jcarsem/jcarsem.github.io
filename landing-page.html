@@ -18,6 +18,12 @@
       --black: #0A0A0A;
       --white: #F5F5F0;
       --text-dim: #4A4A4A;
+
+      /* Light-theme surface tokens, matching css/nunya.min.css [data-theme="light"]
+         so the shared .footer renders identically here. */
+      --bg-secondary: #F0F0EE;
+      --border: #E0E0DC;
+      --text-muted: #888888;
       
       --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: 'Oxanium', cursive;
@@ -208,16 +214,35 @@
     }
     
     /* Footer */
-    footer {
-      background: linear-gradient(135deg, var(--gold-bg) 0%, var(--gold-dark) 100%);
-      border-top: 1px solid rgba(0, 0, 0, 0.1);
-      padding: 2rem 0;
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.75rem 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+      box-sizing: border-box;
+    }
+
+    .footer .container {
+      width: 100%;
+    }
+
+    .footer-text {
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      margin: 0;
+      padding: 0;
       text-align: center;
     }
-    
-    .footer-text {
-      font-size: 0.875rem;
-      color: var(--black);
+
+    @media (max-width: 480px) {
+      .footer-text {
+        font-size: 10px;
+      }
     }
     
     /* Adinkra Divider */
@@ -332,7 +357,7 @@
   </main>
 
   <!-- Footer -->
-  <footer>
+  <footer class="footer">
     <div class="container">
       <p class="footer-text">&copy; 2026 NUNYA Lab. All rights reserved.</p>
     </div>

@@ -66,3 +66,13 @@ list is a promise being kept in advance.
   whether to require it or drop it.
 - No welcome email is sent on signup. That is deliberate, and stays that way unless
   the promise above is changed first.
+
+---
+
+## Change of purpose, 2026-12-13
+
+At Selasie's instruction the page is now a progress page first and a signup second. It states the
+current hardware constraint, the two systems built while training waits, and the four remaining
+stages with no promised date. The signup form and its one-email promise are unchanged and sit last.
+The sections above describe the original single-purpose page and remain the record of that intent.
+

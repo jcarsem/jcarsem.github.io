@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" href="images/nunya-logo-nav.png">
   <link rel="preconnect" href="/">
   <link rel="dns-prefetch" href="/">
-  <link rel="stylesheet" href="css/nunya.min.css?v=10">
+  <link rel="stylesheet" href="css/nunya.min.css?v=11">
   <link rel="stylesheet" href="fonts/google-fonts.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="fonts/google-fonts.css"></noscript>
   <link rel="preload" href="images/NUNYA-education.jpg" as="image" fetchpriority="high">
@@ -144,7 +144,7 @@
       font-size: clamp(0.9375rem, 1.8vw, 1.25rem);
       line-height: 1;
       margin-bottom: 8px;
-      color: var(--black);
+      color: var(--text-primary);
     }
 
     /* Labels never wrap; fixed fluid size (floor reduced to 9px so the
@@ -305,7 +305,7 @@
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Research : Coming Soon</a></li>
+        <li><a href="releases.html">Research : Coming Soon</a></li>
       </ul>
       
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -315,7 +315,8 @@
       </button>
       
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42m12.72-12.72 1.42-1.42"/></svg>
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42m12.72-12.72 1.42-1.42"/></svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </nav>
@@ -508,6 +509,6 @@
     })();
   </script>
 
-  <script src="js/nunya.min.js?v=3" defer></script>
+  <script src="js/nunya.min.js?v=4" defer></script>
 </body>
 </html>

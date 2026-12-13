@@ -2305,7 +2305,7 @@ html.js .accent-line {
 }
 
 [data-theme="dark"] .stat-label {
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* Primary button stays dark in light mode hero */
