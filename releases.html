@@ -16,6 +16,145 @@
   <link rel="stylesheet" href="css/nunya.min.css?v=8">
   <link rel="stylesheet" href="fonts/google-fonts.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="fonts/google-fonts.css"></noscript>
+  <style>
+    /* Sticky footer: pin the footer to the viewport bottom when the page
+       content is shorter than the viewport, and place it directly after the
+       content when it is longer. Scoped to releases.html only; index.html and
+       the other pages keep their own layout. */
+    html,
+    body {
+      min-height: 100vh;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero {
+      flex: 1 0 auto;
+    }
+    .footer {
+      margin-top: auto;
+    }
+
+    /* releases.html: remove the horizontal rules above the footer text. The
+       shared stylesheet draws a 1px top border on .footer (the top of the
+       footer) and another on .footer-bottom (directly above the text). These
+       page-scoped overrides remove both while keeping the footer background
+       and padding. */
+    .footer,
+    .footer-bottom {
+      border-top: none;
+    }
+
+    /* releases.html: hero text (left) and signup form (right), side by side. */
+    .hero-container {
+      align-items: center;
+      gap: 2.5rem;
+      min-height: 0;
+    }
+
+    /* Left-align the hero lead to match the heading above it. The shared CSS
+       centres .hero-lead for the homepage; this override is scoped to this
+       page only (it lives in releases.html's own <style> block). */
+    .hero-content .hero-lead {
+      text-align: left;
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .hero-signup {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      text-align: left;
+    }
+    .hero-signup h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+      color: var(--text-primary);
+    }
+    .hero-signup-note {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin: 0 0 1.25rem;
+    }
+
+    /* Signup form reuses the site's .contact-form and .form-group styles. */
+
+    /* The shared .form-group label rule uppercases labels for the homepage
+       audit form. Override it inside the signup card only so these labels stay
+       sentence case: Email, Name (optional), What are you most interested in? */
+    .hero-signup .form-group label {
+      text-transform: none;
+    }
+
+    .release-radio {
+      border: 0;
+      padding: 0;
+      margin: 0 0 1.25rem;
+    }
+    .release-radio legend {
+      display: block;
+      padding: 0;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      text-transform: none;
+    }
+    .release-radio .release-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      text-transform: none;
+      line-height: 1.4;
+      margin-bottom: 0;
+    }
+    .release-option input[type="radio"] {
+      width: 1.1rem;
+      height: 1.1rem;
+      padding: 0;
+      margin: 0;
+      flex: none;
+      accent-color: var(--accent);
+      border: none;
+      background: none;
+    }
+    .release-success {
+      margin: 0.9rem 0 0;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* The signup card sits on a card background, not the hero background, so
+       its button keeps the standard .btn-primary look (matching the homepage
+       audit form) instead of the hero's gold .btn-primary override. */
+    .hero .hero-signup .btn-primary {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+    }
+    .hero .hero-signup .btn-primary:hover {
+      background: #333;
+      color: var(--white);
+      box-shadow: 0 4px 24px rgba(212, 175, 55, 0.25), 0 0 60px rgba(212, 175, 55, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -53,41 +192,55 @@
           Leave an email and we will write to you on the day it lands, with the model card and the evaluation.
         </p>
       </div>
+
+      <div class="hero-signup" id="signup" data-animate>
+        <h2>Join the release list</h2>
+        <p class="hero-signup-note">One email when the first model is out. Nothing else.</p>
+
+        <form class="contact-form" id="release-form" method="post"
+              action="https://docs.google.com/forms/d/e/1FAIpQLSd11yh4-ao2LiGbHQ6xOGUKKR_YZOpxuO9t7Bj7JmTPuIL_lw/formResponse"
+              target="release-frame">
+          <div class="form-group">
+            <label for="rl-email">Email</label>
+            <input type="email" id="rl-email" name="entry.142558085" required
+                   autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="rl-name">Name <span style="color: var(--text-secondary);">(optional)</span></label>
+            <input type="text" id="rl-name" name="entry.1599676556"
+                   autocomplete="name" placeholder="Your Name">
+          </div>
+          <fieldset class="form-group release-radio">
+            <legend>What are you most interested in?</legend>
+            <label class="release-option">
+              <input type="radio" name="entry.2137494234" value="The models">
+              <span>The Models</span>
+            </label>
+            <label class="release-option">
+              <input type="radio" name="entry.2137494234" value="Research notes">
+              <span>Research Notes</span>
+            </label>
+            <label class="release-option">
+              <input type="radio" name="entry.2137494234" value="Using it in my work">
+              <span>For Work</span>
+            </label>
+            <label class="release-option">
+              <input type="radio" name="entry.2137494234" value="Just curious">
+              <span>Just Curious</span>
+            </label>
+          </fieldset>
+          <button type="submit" class="btn btn-primary">Join The List</button>
+          <p class="release-success" id="release-success" hidden>
+            You are on the list. One email when the first model is out.
+          </p>
+        </form>
+
+        <iframe name="release-frame" id="release-frame" title="Form submission result"
+                style="display:none" aria-hidden="true" tabindex="-1"></iframe>
+
+      </div>
     </div>
   </header>
-
-  <!-- The form -->
-  <section class="cta" id="signup">
-    <div class="container">
-      <h2 style="font-size: 1.5rem;">Join the release list</h2>
-      <p style="max-width: 62ch; margin: 0 auto 1.5rem;">
-        One email when the first model is out. Nothing else.
-      </p>
-
-      <!-- Google Form embed: the form id is the segment after /forms/d/e/ in the responder URL -->
-      <div id="gf-embed" data-form-id="1FAIpQLSd11yh4-ao2LiGbHQ6xOGUKKR_YZOpxuO9t7Bj7JmTPuIL_lw"
-           style="max-width: 640px; margin: 0 auto;">
-        <iframe id="gf-frame" title="NUNYA release list signup"
-                src="" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0"
-                style="border:0; background: transparent;">Loading...</iframe>
-      </div>
-
-      <noscript>
-        <p style="margin-top: 1rem;">
-          The form needs JavaScript. Email
-          <a href="mailto:j.carsem@gmail.com?subject=NUNYA%20release%20list">j.carsem@gmail.com</a>
-          with the subject "release list" and we will add you.
-        </p>
-      </noscript>
-
-      <p style="max-width: 62ch; margin: 1.5rem auto 0; color: var(--text-secondary); font-size: 0.9rem;">
-        <strong>What happens to your email.</strong> We keep it to tell you about NUNYA model releases.
-        We do not sell it, share it with advertisers, or add you to anything else. Ask us to delete it at
-        any time by writing to <a href="mailto:j.carsem@gmail.com">j.carsem@gmail.com</a>, and it is gone.
-        This notice is our statement of purpose under the Data Protection Act, 2012 (Act 843).
-      </p>
-    </div>
-  </section>
 
   <!-- Footer -->
   <footer class="footer">
@@ -99,21 +252,16 @@
   </footer>
 
   <script>
-    // Wire the Google Form, but never ship a frame that points at nothing.
+    // The form posts to Google in a hidden frame, so the visitor never leaves
+    // the page. Native validation gates submission; once it passes, show the
+    // confirmation.
     (function () {
-      var box = document.getElementById('gf-embed');
-      var frame = document.getElementById('gf-frame');
-      if (!box || !frame) return;
-      var id = (box.getAttribute('data-form-id') || '').trim();
-      if (!id || id === 'FORM_ID') {
-        frame.style.display = 'none';
-        var note = document.createElement('p');
-        note.style.color = 'var(--text-secondary)';
-        note.textContent = 'The signup form is not connected yet.';
-        box.appendChild(note);
-        return;
-      }
-      frame.src = 'https://docs.google.com/forms/d/e/' + id + '/viewform?embedded=true';
+      var form = document.getElementById('release-form');
+      var success = document.getElementById('release-success');
+      if (!form || !success) return;
+      form.addEventListener('submit', function () {
+        success.hidden = false;
+      });
     })();
   </script>
 
